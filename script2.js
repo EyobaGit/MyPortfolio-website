@@ -4,7 +4,8 @@ const projects = [
     title: "Evangadi Forum",
     image: "./assets/img/coverimg.jpg", // Replace with your image path
     liveLink: "https://evaforum.eyobatech.com/",
-    githubLink: "https://github.com/EyobaGit/ai-powered-Evangadi-forum-project.git",
+    githubLink:
+      "https://github.com/EyobaGit/ai-powered-Evangadi-forum-project.git",
   },
   {
     title: "Amazon Clone",
@@ -19,6 +20,13 @@ const projects = [
       "https://ik.imagekit.io/tp/20230207-proximus_pickx_netflix.png?tr=w-800,h-456", // Replace with your image path
     liveLink: "https://projecttmdb.netlify.app/",
     githubLink: "https://github.com/EyobaGit/netflix-clone.git",
+  },
+  {
+    title: "ChatGPT-clone",
+    image: "/assets/img/chatgptcover.jpg", // Replace with your image path
+    liveLink: "https://gpt-clone-tlid.vercel.app/",
+    githubLink:
+      "https://github.com/EyobaGit/ai-powered-Evangadi-forum-project.git",
   },
   //   {
   //     title: "WeatherApp",
