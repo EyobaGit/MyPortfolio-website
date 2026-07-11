@@ -2,9 +2,9 @@
 const projects = [
   {
     title: "Evangadi Forum",
-    image: "https://www.ibrodev.com/Evangadi-Forum.png", // Replace with your image path
-    liveLink: "https://evangadi-forum-group-recent.vercel.app/",
-    githubLink: "https://github.com/EyobaGit/Evangadi_Forum_Group_recent",
+    image: "./assets/img/coverimg.jpg", // Replace with your image path
+    liveLink: "https://evaforum.eyobatech.com/",
+    githubLink: "https://github.com/EyobaGit/ai-powered-Evangadi-forum-project.git",
   },
   {
     title: "Amazon Clone",
