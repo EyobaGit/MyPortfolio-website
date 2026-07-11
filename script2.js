@@ -17,7 +17,7 @@ const projects = [
     title: "Netflix-clone",
     image:
       "https://ik.imagekit.io/tp/20230207-proximus_pickx_netflix.png?tr=w-800,h-456", // Replace with your image path
-    liveLink: "https://eyobagit.github.io/netflix-clone/",
+    liveLink: "https://projecttmdb.netlify.app/",
     githubLink: "https://github.com/EyobaGit/netflix-clone.git",
   },
   //   {
