@@ -14,13 +14,13 @@ const projects = [
     githubLink:
       "https://github.com/EyobaGit/ai-powered-Evangadi-forum-project.git",
   },
-  {
-    title: "Amazon Clone",
-    image:
-      "https://www.parsehub.com/blog/content/images/size/w2000/2019/08/scrape-amazon-data.jpg",
-    liveLink: "https://amazon-client.netlify.app/",
-    githubLink: "https://github.com/EyobaGit/Amazon_client.git",
-  },
+  // {
+  //   title: "Amazon Clone",
+  //   image:
+  //     "https://www.parsehub.com/blog/content/images/size/w2000/2019/08/scrape-amazon-data.jpg",
+  //   liveLink: "https://amazon-client.netlify.app/",
+  //   githubLink: "https://github.com/EyobaGit/Amazon_client.git",
+  // },
   {
     title: "Netflix-clone",
     image:
