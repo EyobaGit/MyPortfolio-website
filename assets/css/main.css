@@ -1424,7 +1424,7 @@ section,
   font-size: 14px;
 }
 
-..contact .info-item:hover i {
+.contact .info-item:hover i {
   background: var(--accent-color);
   color: var(--contrast-color);
 }
@@ -1566,6 +1566,4 @@ section,
 /*--------------------------------------------------------------
 # Starter Section Section
 --------------------------------------------------------------*/
-.starter-section {
-  /* Add your styles here */
-}
+
