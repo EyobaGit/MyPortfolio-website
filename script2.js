@@ -8,6 +8,13 @@ const projects = [
       "https://github.com/EyobaGit/ai-powered-Evangadi-forum-project.git",
   },
   {
+    title: "ChatGPT-clone",
+    image: "/assets/img/chatgptcover.jpg", // Replace with your image path
+    liveLink: "https://gpt-clone-tlid.vercel.app/",
+    githubLink:
+      "https://github.com/EyobaGit/ai-powered-Evangadi-forum-project.git",
+  },
+  {
     title: "Amazon Clone",
     image:
       "https://www.parsehub.com/blog/content/images/size/w2000/2019/08/scrape-amazon-data.jpg",
@@ -22,12 +29,12 @@ const projects = [
     githubLink: "https://github.com/EyobaGit/netflix-clone.git",
   },
   {
-    title: "ChatGPT-clone",
-    image: "/assets/img/chatgptcover.jpg", // Replace with your image path
-    liveLink: "https://gpt-clone-tlid.vercel.app/",
-    githubLink:
-      "https://github.com/EyobaGit/ai-powered-Evangadi-forum-project.git",
+    title: "Apple-clone",
+    image: "./assets/img/Screenshot 2026-07-17 113516.jpg", // Replace with your image path
+    liveLink: "https://apple-clone-deployed.vercel.app/",
+    githubLink: "https://github.com/EyobaGit/Apple-clone-deployed.git",
   },
+
   //   {
   //     title: "WeatherApp",
   //     image: "weatherapp-screenshot.jpg", // Replace with your image path
@@ -42,36 +49,64 @@ function createProjectCards() {
   const grid = document.createElement("div");
   grid.classList.add("project-grid");
 
-  projects.forEach((project) => {
+  // projects.forEach((project) => {
+  //   const card = document.createElement("div");
+  //   card.classList.add("project-card");
+
+  //   const link = document.createElement("a");
+  //   link.href = project.liveLink; // Link to live demo
+  //   link.target = "_blank"; // Open in new tab
+
+  //   const image = document.createElement("img");
+  //   image.src = project.image;
+  //   image.alt = `${project.title} Screenshot`;
+
+  //   const title = document.createElement("div");
+  //   title.textContent = project.title;
+
+  //   link.appendChild(image);
+  //   card.appendChild(link);
+  //   card.appendChild(title); // Optional: Add title below image
+  //   grid.appendChild(card);
+
+  //   // Optional: Add GitHub link below
+  //   const githubLink = document.createElement("a");
+  //   githubLink.href = project.githubLink;
+  //   githubLink.textContent = "View Code";
+  //   githubLink.target = "_blank";
+  //   card.appendChild(githubLink);
+  // });
+
+  projects.forEach((project, index) => {
     const card = document.createElement("div");
-    card.classList.add("project-card");
+    card.className = "project-card";
+    card.setAttribute("data-aos", "zoom-in");
+    card.setAttribute("data-aos-delay", `${100 + index * 80}`);
 
-    const link = document.createElement("a");
-    link.href = project.liveLink; // Link to live demo
-    link.target = "_blank"; // Open in new tab
+    card.innerHTML = `
+      <div class="card-image">
+          <img loading="lazy" src="${project.image}" alt="${project.title}">
+          <div class="overlay">
+              <h3>${project.title}</h3>
+          </div>
+      </div>
 
-    const image = document.createElement("img");
-    image.src = project.image;
-    image.alt = `${project.title} Screenshot`;
+      <div class="card-content">
+          <a href="${project.liveLink}" target="_blank" class="live-btn">
+              Live Demo
+          </a>
 
-    const title = document.createElement("div");
-    title.textContent = project.title;
+          <a href="${project.githubLink}" target="_blank" class="github-btn">
+              GitHub
+          </a>
+      </div>
+  `;
 
-    link.appendChild(image);
-    card.appendChild(link);
-    card.appendChild(title); // Optional: Add title below image
     grid.appendChild(card);
-
-    // Optional: Add GitHub link below
-    const githubLink = document.createElement("a");
-    githubLink.href = project.githubLink;
-    githubLink.textContent = "View Code";
-    githubLink.target = "_blank";
-    card.appendChild(githubLink);
   });
 
   container.appendChild(grid);
 }
 
 // Call the function when the page loads
-window.onload = createProjectCards;
+window.addEventListener("load", createProjectCards);
