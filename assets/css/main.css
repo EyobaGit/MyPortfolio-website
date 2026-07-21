@@ -12,24 +12,32 @@
 --------------------------------------------------------------*/
 /* Fonts */
 :root {
-  --default-font: "Roboto",  system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --heading-font: "Raleway",  sans-serif;
-  --nav-font: "Poppins",  sans-serif;
+  --default-font:
+    "Roboto", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --heading-font: "Raleway", sans-serif;
+  --nav-font: "Poppins", sans-serif;
 }
 
 /* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
-:root { 
-  --background-color: #ffffff; /* Background color for the entire website, including individual sections */
-  --default-color: #272829; /* Default color used for the majority of the text content across the entire website */
-  --heading-color: #050d18; /* Color for headings, subheadings and title throughout the website */
-  --accent-color: #149ddd; /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
-  --surface-color: #ffffff; /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
-  --contrast-color: #ffffff; /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
+:root {
+  --background-color: #070b16; /* Dark page background */
+  --default-color: #e6f7ff; /* Light text for visibility */
+  --heading-color: #f8fbff; /* Light heading text */
+  --accent-color: #8b5cf6; /* Cyan/purple accent */
+  --surface-color: rgba(
+    10,
+    18,
+    35,
+    0.96
+  ); /* Dark surface for card-like areas */
+  --contrast-color: #ffffff; /* Contrast text color */
 }
 
 /* Nav Menu Colors - The following color variables are used specifically for the navigation menu. They are separate from the global colors to allow for more customization options */
 :root {
-  --nav-color: #a8a9b4;  /* The default color of the main navmenu links */
+  --nav-color: #a8a9b4; /* The default color of the main navmenu links */
   --nav-hover-color: #ffffff; /* Applied to main navmenu links when they are hovered over or active */
   --nav-mobile-background-color: #040b14; /* Used as the background color for mobile navigation menu */
   --nav-dropdown-background-color: #040b14; /* Used as the background color for dropdown items that appear when hovering over primary navigation items */
@@ -40,8 +48,8 @@
 /* Color Presets - These classes override global colors when applied to any section or element, providing reuse of the sam color scheme. */
 
 .light-background {
-  --background-color: #f4fafd;
-  --surface-color: #ffffff;
+  --background-color: rgba(6, 12, 23, 0.96);
+  --surface-color: rgba(12, 20, 39, 0.95);
 }
 
 .dark-background {
@@ -60,15 +68,297 @@
 /*--------------------------------------------------------------
 # General Styling & Shared Classes
 --------------------------------------------------------------*/
-html, body {
+html,
+body {
   color: var(--default-color);
   background-color: var(--background-color);
   font-family: var(--default-font);
-
-    margin: 0;
+  margin: 0;
   padding: 0;
-  width: 100vw;
-  height: 100vh;
+  min-height: 100%;
+  width: 100%;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(0, 255, 255, 0.12),
+      transparent 18%
+    ),
+    radial-gradient(
+      circle at top right,
+      rgba(163, 112, 255, 0.12),
+      transparent 20%
+    ),
+    radial-gradient(
+      circle at 20% 80%,
+      rgba(255, 255, 255, 0.05),
+      transparent 0 15%
+    ),
+    linear-gradient(135deg, #040b14 0%, #0a1331 45%, #080f1e 100%);
+  color: #e9f7ff;
+}
+
+#particle-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(52, 211, 235, 0.18) 0.9px,
+      transparent 0.9px
+    ),
+    radial-gradient(
+      circle at 80% 15%,
+      rgba(168, 85, 247, 0.12) 0.9px,
+      transparent 0.9px
+    ),
+    radial-gradient(
+      circle at 35% 80%,
+      rgba(96, 165, 250, 0.1) 1px,
+      transparent 1px
+    ),
+    radial-gradient(
+      circle at 65% 70%,
+      rgba(168, 85, 247, 0.14) 0.9px,
+      transparent 0.9px
+    );
+  background-size:
+    140px 140px,
+    210px 210px,
+    310px 310px,
+    190px 190px;
+}
+
+.hero .hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  margin-bottom: 18px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12);
+  color: #dbeafe;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.hero h1 {
+  font-size: clamp(2.8rem, 5vw, 4.8rem);
+  line-height: 1.05;
+  max-width: 780px;
+  margin-bottom: 24px;
+  color: #f8fbff;
+  font-weight: 500;
+}
+
+.hero-description {
+  max-width: 680px;
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 30px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.hero-actions .btn {
+  min-width: 160px;
+  border-radius: 999px;
+  padding: 14px 24px;
+  font-weight: 500;
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
+  color: #fff;
+  border: none;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.hero-actions .btn:hover {
+  transform: translateY(-3px);
+}
+
+.hero-typed {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: clamp(3.2rem, 5vw, 5.5rem);
+  letter-spacing: 0.02em;
+  font-weight: 700;
+  line-height: 1.02;
+}
+
+.skills-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  padding: 20px 0 10px;
+}
+
+.tech-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #dbeafe;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.tech-badge:hover {
+  transform: translateY(-2px);
+  background: rgba(56, 189, 248, 0.18);
+}
+
+.skills {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  border-radius: 24px;
+  padding: 40px 0 60px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+.service-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.18);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(139, 92, 246, 0.35);
+  box-shadow: 0 35px 70px rgba(0, 0, 0, 0.22);
+}
+
+.service-card h3 {
+  color: #f8fbff;
+  margin-bottom: 14px;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.service-card p {
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.8;
+  margin: 0;
+}
+
+.service-icon {
+  display: inline-block;
+  margin-right: 10px;
+  font-size: 1.25rem;
+  vertical-align: middle;
+}
+
+.tech-badge .badge-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+  font-size: 1.05rem;
+}
+
+.tech-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.project-card.aos-animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: center;
+  padding: 12px 0 24px;
+}
+
+@media (min-width: 768px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.skill-item {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.skill-item .tech-badge {
+  flex-shrink: 0;
+  min-width: 120px;
+  justify-content: flex-start;
+}
+
+.skill-item .progress {
+  --bs-progress-height: 12px;
+}
+
+.skills .progress .skill {
+  color: var(--heading-color);
+  padding: 0;
+  margin: 0 0 6px 0;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-family: var(--heading-font);
+}
+
+.skills .progress .skill .val {
+  font-style: normal;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 700;
+  margin-left: 8px;
+}
+
+#projectContainer h2 {
+  color: #f8fbff;
+  text-align: center;
+  margin-bottom: 32px;
 }
 
 a {
@@ -94,55 +384,6 @@ h6 {
 
 /* PHP Email Form Messages
 ------------------------------*/
-.php-email-form .error-message {
-  display: none;
-  background: #df1529;
-  color: #ffffff;
-  text-align: left;
-  padding: 15px;
-  margin-bottom: 24px;
-  font-weight: 600;
-}
-
-.php-email-form .sent-message {
-  display: none;
-  color: #ffffff;
-  background: #059652;
-  text-align: center;
-  padding: 15px;
-  margin-bottom: 24px;
-  font-weight: 600;
-}
-
-.php-email-form .loading {
-  display: none;
-  background: var(--surface-color);
-  text-align: center;
-  padding: 15px;
-  margin-bottom: 24px;
-}
-
-.php-email-form .loading:before {
-  content: "";
-  display: inline-block;
-  border-radius: 50%;
-  width: 24px;
-  height: 24px;
-  margin: 0 10px -6px 0;
-  border: 3px solid var(--accent-color);
-  border-top-color: var(--surface-color);
-  animation: php-email-form-loading 1s linear infinite;
-}
-
-@keyframes php-email-form-loading {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  100% {
-    transform: rotate(360deg);
-  }
-}
 
 /*--------------------------------------------------------------
 # Global Header
@@ -150,7 +391,11 @@ h6 {
 .header {
   color: var(--default-color);
   /* background-color: var(--background-color); */
-background: linear-gradient(to bottom, rgba(92, 51, 242, 0.8), rgba(4, 228, 4, 0.2));
+  background: linear-gradient(
+    to bottom,
+    rgba(92, 51, 242, 0.8),
+    rgba(4, 228, 4, 0.2)
+  );
   position: fixed;
   top: 0;
   left: 0;
@@ -160,7 +405,8 @@ background: linear-gradient(to bottom, rgba(92, 51, 242, 0.8), rgba(4, 228, 4, 0
   transition: all ease-in-out 0.3s;
   overflow-y: auto;
   z-index: 997;
-  border-right: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+  border-right: 1px solid
+    color-mix(in srgb, var(--default-color), transparent 90%);
 }
 
 .header .profile-img img {
@@ -173,11 +419,26 @@ background: linear-gradient(to bottom, rgba(92, 51, 242, 0.8), rgba(4, 228, 4, 0
 .header .logo {
   line-height: 1;
   margin-bottom: 15px;
+  flex-direction: column;
 }
 
-.header .logo img {
-  max-height: 32px;
-  margin-right: 8px;
+.header .logo-icon {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+}
+
+.header .logo-icon img {
+  width: 70%;
+  height: 70%;
+  object-fit: cover;
+  border-radius: 50%;
 }
 
 .header .logo h1 {
@@ -212,9 +473,8 @@ background: linear-gradient(to bottom, rgba(92, 51, 242, 0.8), rgba(4, 228, 4, 0
 }
 
 @media (min-width: 1200px) {
-
-  .header~main,
-  .header~#footer {
+  .header ~ main,
+  .header ~ #footer {
     margin-left: 300px;
   }
 }
@@ -362,7 +622,7 @@ background: linear-gradient(to bottom, rgba(92, 51, 242, 0.8), rgba(4, 228, 4, 0
   background-color: rgba(33, 37, 41, 0.1);
 }
 
-.navmenu .dropdown>.dropdown-active {
+.navmenu .dropdown > .dropdown-active {
   display: block;
   background-color: rgba(33, 37, 41, 0.03);
 }
@@ -376,7 +636,8 @@ background: linear-gradient(to bottom, rgba(92, 51, 242, 0.8), rgba(4, 228, 4, 0
   font-size: 14px;
   padding: 40px 0;
   position: relative;
-  border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+  border-top: 1px solid
+    color-mix(in srgb, var(--default-color), transparent 90%);
 }
 
 .footer .copyright p {
@@ -492,11 +753,11 @@ background: linear-gradient(to bottom, rgba(92, 51, 242, 0.8), rgba(4, 228, 4, 0
   font-weight: 400;
 }
 
-.page-title .breadcrumbs ol li+li {
+.page-title .breadcrumbs ol li + li {
   padding-left: 10px;
 }
 
-.page-title .breadcrumbs ol li+li::before {
+.page-title .breadcrumbs ol li + li::before {
   content: "/";
   display: inline-block;
   padding-right: 10px;
@@ -524,7 +785,7 @@ section,
 
 .section-title h2 {
   font-size: 32px;
-  font-weight: 700;
+  font-weight: 500;
   margin-bottom: 20px;
   padding-bottom: 20px;
   position: relative;
@@ -550,27 +811,25 @@ section,
 --------------------------------------------------------------*/
 .hero {
   width: 100%;
-  min-height: 100vh;
+  min-height: calc(100vh - 20px);
   position: relative;
   padding: 80px 0;
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.hero img {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 1;
+  overflow: hidden;
+  background: url("assets/img/pexels-negativespace-160107.jpg") center/cover
+    no-repeat;
 }
 
 .hero:before {
   content: "";
-  background: color-mix(in srgb, var(--background-color), transparent 70%);
+  background: linear-gradient(
+    180deg,
+    rgba(4, 11, 20, 0.88),
+    rgba(4, 11, 20, 0.78) 35%,
+    rgba(4, 11, 20, 0.96) 100%
+  );
   position: absolute;
   inset: 0;
   z-index: 2;
@@ -579,39 +838,53 @@ section,
 .hero .container {
   position: relative;
   z-index: 3;
+  max-width: 980px;
 }
 
-.hero h2 {
+.hero h1 {
   margin: 0;
-  font-size: 64px;
-  font-weight: 700;
+  font-size: clamp(2.8rem, 5vw, 4.8rem);
+  font-weight: 500;
+  line-height: 1.02;
+  color: #f8fbff;
+}
+
+.hero-description {
+  margin: 24px 0 0;
+  max-width: 620px;
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.75;
 }
 
 .hero p {
-  margin: 5px 0 0 0;
-  font-size: 26px;
+  margin: 0;
 }
 
-.hero p span {
-  letter-spacing: 1px;
-  border-bottom: 2px solid var(--accent-color);
+.hero .hero-typed {
+  margin-top: 24px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(3.2rem, 5vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.02;
 }
 
 .hero .social-links {
-  margin-top: 25px;
+  display: none;
 }
 
-.hero .social-links a {
-  font-size: 24px;
-  display: inline-block;
-  color: color-mix(in srgb, var(--default-color), transparent 50%);
-  line-height: 1;
-  margin-right: 20px;
-  transition: 0.3s;
-}
+@media (max-width: 768px) {
+  .hero {
+    padding: 60px 0;
+  }
 
-.hero .social-links a:hover {
-  color: var(--accent-color);
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-description {
+    font-size: 1rem;
+  }
 }
 
 @media (max-width: 768px) {
@@ -713,74 +986,133 @@ section,
 }
 
 .skills .progress-bar-wrap {
-  background: color-mix(in srgb, var(--default-color), transparent 90%);
-  height: 10px;
+  background: color-mix(in srgb, var(--default-color), transparent 92%);
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
 }
 
 .skills .progress-bar {
-  width: 1px;
-  height: 10px;
-  transition: 0.9s;
-  background-color: var(--accent-color);
+  width: 0;
+  height: 100%;
+  transition: width 0.9s ease;
+  background: linear-gradient(90deg, #06b6d4, #8b5cf6);
+  border-radius: 999px;
 }
 
 /*--------------------------------------------------------------
 # Resume Section
 --------------------------------------------------------------*/
+#resume {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.resume-container {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 28px;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.18);
+  padding: 35px;
+}
+
 .resume .resume-title {
-  color: var(--heading-color);
-  font-size: 26px;
+  color: #ffffff;
+  font-size: 28px;
   font-weight: 700;
-  margin-top: 20px;
+  margin-top: 0;
   margin-bottom: 20px;
+  position: relative;
+}
+
+.resume .resume-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 65px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-color), #6d28d9);
 }
 
 .resume .resume-item {
-  padding: 0 0 20px 20px;
-  margin-top: -2px;
-  border-left: 2px solid var(--accent-color);
+  padding: 24px 26px;
+  margin-bottom: 24px;
+  border-left: 3px solid rgba(99, 102, 241, 0.85);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.04);
   position: relative;
 }
 
 .resume .resume-item h4 {
-  line-height: 18px;
+  line-height: 1.4;
   font-size: 18px;
-  font-weight: 600;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--default-color), transparent 20%);
+  font-weight: 700;
+  text-transform: none;
+  color: #f8fafc;
   margin-bottom: 10px;
 }
 
-.resume .resume-item h5 {
-  font-size: 16px;
-  padding: 5px 15px;
-  display: inline-block;
-  font-weight: 600;
-  margin-bottom: 10px;
+.resume .resume-item p {
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 16px;
+  line-height: 1.75;
 }
 
 .resume .resume-item ul {
   padding-left: 20px;
+  margin: 0;
 }
 
 .resume .resume-item ul li {
+  position: relative;
+  padding-left: 24px;
   padding-bottom: 10px;
+  color: rgba(226, 232, 240, 0.9);
+}
+
+.resume .resume-item ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-color);
 }
 
 .resume .resume-item:last-child {
-  padding-bottom: 0;
+  margin-bottom: 0;
 }
 
-.resume .resume-item::before {
-  content: "";
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  border-radius: 50px;
-  left: -9px;
-  top: 0;
-  background: var(--background-color);
-  border: 2px solid var(--accent-color);
+.resume .resume-skill-item {
+  border-left-color: transparent;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.resume .resume-skill-item h4 {
+  color: var(--accent-color);
+  font-size: 16px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.resume .resume-skill-item p {
+  color: rgba(226, 232, 240, 0.9);
+  margin-bottom: 0;
+}
+
+@media (max-width: 991px) {
+  .resume-container {
+    padding: 24px;
+  }
+
+  .resume .resume-item {
+    padding: 20px;
+  }
 }
 
 /*--------------------------------------------------------------
@@ -1092,59 +1424,9 @@ section,
   font-size: 14px;
 }
 
-.contact .info-item:hover i {
+..contact .info-item:hover i {
   background: var(--accent-color);
   color: var(--contrast-color);
-}
-
-.contact .php-email-form {
-  background-color: var(--surface-color);
-  height: 100%;
-  padding: 30px;
-  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
-}
-
-@media (max-width: 575px) {
-  .contact .php-email-form {
-    padding: 20px;
-  }
-}
-
-.contact .php-email-form input[type=text],
-.contact .php-email-form input[type=email],
-.contact .php-email-form textarea {
-  font-size: 14px;
-  padding: 10px 15px;
-  box-shadow: none;
-  border-radius: 0;
-  color: var(--default-color);
-  background-color: var(--surface-color);
-  border-color: color-mix(in srgb, var(--default-color), transparent 80%);
-}
-
-.contact .php-email-form input[type=text]:focus,
-.contact .php-email-form input[type=email]:focus,
-.contact .php-email-form textarea:focus {
-  border-color: var(--accent-color);
-}
-
-.contact .php-email-form input[type=text]::placeholder,
-.contact .php-email-form input[type=email]::placeholder,
-.contact .php-email-form textarea::placeholder {
-  color: color-mix(in srgb, var(--default-color), transparent 70%);
-}
-
-.contact .php-email-form button[type=submit] {
-  color: var(--contrast-color);
-  background: var(--accent-color);
-  border: 0;
-  padding: 10px 30px;
-  transition: 0.4s;
-  border-radius: 50px;
-}
-
-.contact .php-email-form button[type=submit]:hover {
-  background: color-mix(in srgb, var(--accent-color), transparent 25%);
 }
 
 /*--------------------------------------------------------------
@@ -1159,14 +1441,20 @@ section,
   position: relative;
 }
 
-.portfolio-details .portfolio-details-slider .swiper-pagination .swiper-pagination-bullet {
+.portfolio-details
+  .portfolio-details-slider
+  .swiper-pagination
+  .swiper-pagination-bullet {
   width: 12px;
   height: 12px;
   background-color: color-mix(in srgb, var(--default-color), transparent 85%);
   opacity: 1;
 }
 
-.portfolio-details .portfolio-details-slider .swiper-pagination .swiper-pagination-bullet-active {
+.portfolio-details
+  .portfolio-details-slider
+  .swiper-pagination
+  .swiper-pagination-bullet-active {
   background-color: var(--accent-color);
 }
 
@@ -1180,7 +1468,8 @@ section,
   font-weight: 700;
   margin-bottom: 20px;
   padding-bottom: 20px;
-  border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 85%);
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--default-color), transparent 85%);
 }
 
 .portfolio-details .portfolio-info ul {
@@ -1189,7 +1478,7 @@ section,
   font-size: 15px;
 }
 
-.portfolio-details .portfolio-info ul li+li {
+.portfolio-details .portfolio-info ul li + li {
   margin-top: 10px;
 }
 
@@ -1221,7 +1510,8 @@ section,
   display: block;
   line-height: 1;
   padding: 8px 0 8px 15px;
-  border-left: 3px solid color-mix(in srgb, var(--default-color), transparent 70%);
+  border-left: 3px solid
+    color-mix(in srgb, var(--default-color), transparent 70%);
   margin: 20px 0;
   color: color-mix(in srgb, var(--default-color), transparent 20%);
   transition: 0.3s;
